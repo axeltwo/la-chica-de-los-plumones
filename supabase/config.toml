@@ -1,0 +1,66 @@
+# Supabase Configuration for La Chica de los Plumones
+# This file is for reference - actual config is in Supabase Dashboard
+
+project_id = "tu-project-id"
+organization_id = "tu-org-id"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+smtp_port = 54325
+pop_port = 54326
+
+[auth]
+enabled = true
+port = 54327
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**", "https://tu-dominio.vercel.app/**"]
+jwt_expiry = 3600
+refresh_token_rotation_enabled = true
+reuse_interval = 10
+email_confirm_enabled = false
+phone_confirm_enabled = false
+enable_signup = true
+enable_anonymous_sign_ins = false
+min_password_length = 6
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+# SMTP settings (configure in Supabase Dashboard)
+# smtp_admin_email = "admin@tudominio.com"
+# smtp_host = "smtp.tu-proveedor.com"
+# smtp_port = 587
+# smtp_user = "tu-usuario"
+# smtp_pass = "tu-password"
+# smtp_sender_name = "La Chica de los Plumones"
+
+[auth.sms]
+# Configure Twilio in Supabase Dashboard if needed
+
+[auth.hooks]
+# Custom hooks for MFA, etc.
+
+[storage]
+enabled = true
+port = 54328
+file_size_limit = "50MiB"
+
+[edge_runtime]
+enabled = false
+
+[functions]
+enabled = false

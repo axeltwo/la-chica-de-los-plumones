@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-rosa-100;
+  }
+  body {
+    @apply bg-crema-50 text-gray-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-fucsia text-white hover:bg-fucsia-600 focus:ring-fucsia-300 shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-rosa-100 text-fucsia-700 hover:bg-rosa-200 focus:ring-rosa-300;
+  }
+  .btn-outline {
+    @apply btn border-2 border-fucsia text-fucsia hover:bg-fucsia-50 focus:ring-fucsia-300;
+  }
+  .btn-ghost {
+    @apply btn text-gray-600 hover:bg-gray-100 focus:ring-gray-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-300;
+  }
+  .btn-success {
+    @apply btn bg-green-500 text-white hover:bg-green-600 focus:ring-green-300;
+  }
+  .btn-warning {
+    @apply btn bg-naranja text-white hover:bg-naranja-600 focus:ring-naranja-300;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm gap-1.5;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base gap-2;
+  }
+  .btn-xl {
+    @apply px-8 py-4 text-lg gap-2.5;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-rosa-200 bg-white text-gray-900 placeholder:text-rosa-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-fucsia-200 focus:border-fucsia;
+  }
+  .input-error {
+    @apply border-red-300 focus:ring-red-200 focus:border-red-400;
+  }
+  .input-success {
+    @apply border-green-300 focus:ring-green-200 focus:border-green-400;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-rosa-100 overflow-hidden transition-shadow duration-200 hover:shadow-card-hover;
+  }
+  .card-header {
+    @apply px-6 py-4 border-b border-rosa-100 bg-crema-50;
+  }
+  .card-body {
+    @apply p-6;
+  }
+  .card-footer {
+    @apply px-6 py-4 border-t border-rosa-100 bg-gray-50 flex items-center justify-end gap-3;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-fucsia-100 text-fucsia-700;
+  }
+  .badge-success {
+    @apply badge bg-green-100 text-green-700;
+  }
+  .badge-warning {
+    @apply badge bg-amarillo-100 text-amarillo-700;
+  }
+  .badge-danger {
+    @apply badge bg-red-100 text-red-700;
+  }
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+  .badge-rosa {
+    @apply badge bg-rosa-100 text-rosa-700;
+  }
+  .badge-naranja {
+    @apply badge bg-naranja-100 text-naranja-700;
+  }
+
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-rosa-100;
+  }
+  .table {
+    @apply w-full text-sm;
+  }
+  .table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider bg-crema-50 border-b border-rosa-100;
+  }
+  .table td {
+    @apply px-4 py-3 border-b border-rosa-100 text-gray-900;
+  }
+  .table tbody tr {
+    @apply hover:bg-crema-50 transition-colors;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-rosa-50 hover:text-fucsia-700 transition-all duration-200 font-medium;
+  }
+  .sidebar-link-active {
+    @apply bg-fucsia-50 text-fucsia-700 shadow-soft;
+  }
+
+  .stat-card {
+    @apply card p-6;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-gray-900;
+  }
+  .stat-label {
+    @apply text-sm text-gray-500 mt-1;
+  }
+  .stat-change {
+    @apply text-sm font-medium mt-2 flex items-center gap-1;
+  }
+  .stat-change-positive {
+    @apply text-green-600;
+  }
+  .stat-change-negative {
+    @apply text-red-600;
+  }
+
+  .page-header {
+    @apply mb-8;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-gray-900 font-display;
+  }
+  .page-subtitle {
+    @apply text-rosa-600 mt-1 text-sm;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 flex items-center justify-center p-4;
+  }
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in;
+  }
+  .modal-header {
+    @apply px-6 py-4 border-b border-rosa-100 flex items-center justify-between;
+  }
+  .modal-body {
+    @apply p-6;
+  }
+  .modal-footer {
+    @apply px-6 py-4 border-t border-rosa-100 bg-gray-50 flex items-center justify-end gap-3 rounded-b-2xl;
+  }
+
+  .dropdown {
+    @apply absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-rosa-100 py-1 z-50 animate-fade-in;
+  }
+  .dropdown-item {
+    @apply px-4 py-2 text-sm text-gray-700 hover:bg-rosa-50 hover:text-fucsia-700 flex items-center gap-2 transition-colors;
+  }
+  .dropdown-divider {
+    @apply border-t border-rosa-100 my-1;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-rosa-100 rounded;
+  }
+  .skeleton-text {
+    @apply h-4 w-full skeleton mb-2;
+  }
+  .skeleton-title {
+    @apply h-6 w-3/4 skeleton mb-4;
+  }
+  .skeleton-card {
+    @apply h-32 skeleton rounded-xl;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.rosa.300') transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.rosa.300');
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.rosa.400');
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
