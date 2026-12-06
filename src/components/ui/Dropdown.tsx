@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, ReactNode } from 'react'
-import { createPortal } from 'react-dom'
 import { ChevronDown } from 'lucide-react'
 
 export interface DropdownItem {
@@ -19,13 +18,11 @@ interface DropdownProps {
 
 export function Dropdown({ trigger, items, align = 'right' }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
-  const triggerRef = useRef<HTMLButtonElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node) &&
-          triggerRef.current && !triggerRef.current.contains(e.target as Node)) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false)
       }
     }
@@ -41,49 +38,53 @@ export function Dropdown({ trigger, items, align = 'right' }: DropdownProps) {
     }
   }
 
-  if (!isOpen) {
-    return (
-      <div className="relative inline-block">
-        <button ref={triggerRef} onClick={() => setIsOpen(true)} className="flex items-center gap-1" aria-haspopup="true" aria-expanded="false">
-          {trigger}
-          <ChevronDown className="w-4 h-4 text-rosa-500" />
-        </button>
-      </div>
-    )
-  }
-
   return (
-    <div className="relative inline-block">
-      <button ref={triggerRef} onClick={() => setIsOpen(false)} className="flex items-center gap-1" aria-haspopup="true" aria-expanded="true">
+    <div ref={containerRef} className="relative inline-block">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex items-center gap-1.5 p-1 rounded-xl hover:bg-rosa-50 transition-colors cursor-pointer"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+      >
         {trigger}
-        <ChevronDown className="w-4 h-4 text-rosa-500 rotate-180" />
+        <ChevronDown
+          className={`w-4 h-4 text-rosa-500 transition-transform duration-200 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
       </button>
 
-      {createPortal(
+      {isOpen && (
         <div
-          ref={dropdownRef}
-          className={`dropdown ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`absolute ${
+            align === 'right' ? 'right-0' : 'left-0'
+          } mt-2 w-48 bg-white rounded-xl shadow-lg border border-rosa-100 py-1.5 z-50`}
           role="menu"
           aria-orientation="vertical"
         >
-          {items.map((item, index) => (
+          {items.map((item, index) =>
             item.divider ? (
-              <div key={index} className="dropdown-divider" role="separator" />
+              <div key={index} className="my-1 border-t border-rosa-100" role="separator" />
             ) : (
               <button
                 key={index}
+                type="button"
                 onClick={() => handleItemClick(item)}
                 disabled={item.disabled}
-                className={`dropdown-item w-full text-left ${item.danger ? 'text-red-600 hover:bg-red-50' : ''} ${item.disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`w-full px-4 py-2 text-sm flex items-center gap-2.5 text-left transition-colors ${
+                  item.danger
+                    ? 'text-red-600 hover:bg-red-50'
+                    : 'text-gray-700 hover:bg-rosa-50 hover:text-fucsia-700'
+                } ${item.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                 role="menuitem"
               >
-                {item.icon && <span className="w-4 h-4">{item.icon}</span>}
-                {item.label}
+                {item.icon && <span className="w-4 h-4 flex-shrink-0">{item.icon}</span>}
+                <span>{item.label}</span>
               </button>
             )
-          ))}
-        </div>,
-        document.body
+          )}
+        </div>
       )}
     </div>
   )
